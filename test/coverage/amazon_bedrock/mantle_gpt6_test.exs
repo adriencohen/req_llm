@@ -33,4 +33,28 @@ defmodule ReqLLM.Coverage.AmazonBedrock.MantleGpt6Test do
     assert ReqLLM.Response.text(response) =~ ~r/\S/
     assert response.provider_meta["service_tier"] == "ultrafast"
   end
+
+  @reasoning_prompt "How many positive integers below 500 are divisible by 3 or 7 but not by 21? Answer with the number only."
+  @reasoning_opts [
+    max_tokens: 2000,
+    reasoning_effort: :high,
+    provider_options: [endpoint: :mantle, region: "us-east-1", reasoning_summary: "detailed"]
+  ]
+
+  test "returns a reasoning summary" do
+    opts = fixture_opts("mantle_reasoning_summary", @reasoning_opts)
+
+    {:ok, response} = ReqLLM.generate_text(@model, @reasoning_prompt, opts)
+
+    assert ReqLLM.Response.thinking(response) =~ ~r/\S/
+  end
+
+  test "streams a reasoning summary" do
+    opts = fixture_opts("mantle_reasoning_summary_streaming", @reasoning_opts)
+
+    {:ok, stream} = ReqLLM.stream_text(@model, @reasoning_prompt, opts)
+    {:ok, response} = ReqLLM.StreamResponse.to_response(stream)
+
+    assert ReqLLM.Response.thinking(response) =~ ~r/\S/
+  end
 end
