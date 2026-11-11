@@ -184,6 +184,7 @@ defmodule ReqLLM.Providers.AmazonBedrock.Converse do
     |> add_additional_fields(opts)
     |> add_output_config(opts)
     |> add_guardrail_config(opts)
+    |> put_option("requestMetadata", get_in(opts, [:provider_options, :request_metadata]))
     |> PromptCache.apply_converse(PromptCache.resolve(opts), model_id)
   end
 

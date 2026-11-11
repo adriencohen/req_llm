@@ -296,6 +296,24 @@ defmodule ReqLLM.Providers.AmazonBedrock.RequestOptionsTest do
     end
   end
 
+  describe "request_metadata parameter" do
+    test "selects Converse and sends requestMetadata on both transports" do
+      model = ReqLLM.model!("amazon_bedrock:anthropic.claude-3-haiku-20240307-v1:0")
+      context = Context.new([Context.user("Hello")])
+      opts = bedrock_opts(provider_options: [request_metadata: %{tenant: "acme"}])
+
+      {:ok, request} = AmazonBedrock.prepare_request(:chat, model, context, opts)
+      {:ok, stream} = AmazonBedrock.attach_stream(model, context, opts, ReqLLM.Finch)
+
+      assert request.url.path =~ "/converse"
+      assert stream.path =~ "/converse-stream"
+
+      for body <- [request.body, stream.body] do
+        assert Jason.decode!(body)["requestMetadata"] == %{"tenant" => "acme"}
+      end
+    end
+  end
+
   describe "anthropic_beta parameter" do
     setup do
       System.put_env("AWS_ACCESS_KEY_ID", "AKIATEST")
