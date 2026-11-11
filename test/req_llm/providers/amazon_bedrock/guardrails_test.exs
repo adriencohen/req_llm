@@ -81,5 +81,25 @@ defmodule ReqLLM.Providers.AmazonBedrock.GuardrailsTest do
                "trace" => "enabled_full"
              }
     end
+
+    test "stream processing mode selects Converse and is sent on ConverseStream", %{
+      model: model,
+      context: context,
+      opts: opts
+    } do
+      opts =
+        Keyword.update!(
+          opts,
+          :provider_options,
+          &Keyword.put(&1, :guardrail_stream_processing_mode, "async")
+        )
+
+      {:ok, request} = AmazonBedrock.prepare_request(:chat, model, context, opts)
+      {:ok, stream} = AmazonBedrock.attach_stream(model, context, opts, nil)
+
+      assert request.url.path =~ "/converse"
+      assert stream.path =~ "/converse-stream"
+      assert Jason.decode!(stream.body)["guardrailConfig"]["streamProcessingMode"] == "async"
+    end
   end
 end

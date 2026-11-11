@@ -879,10 +879,9 @@ defmodule ReqLLM.Providers.AmazonBedrock.Converse do
         config = %{"guardrailIdentifier" => identifier, "guardrailVersion" => version}
 
         config =
-          case opts[:guardrail_trace] do
-            nil -> config
-            trace -> Map.put(config, "trace", trace)
-          end
+          config
+          |> put_option("trace", opts[:guardrail_trace])
+          |> put_option("streamProcessingMode", opts[:guardrail_stream_processing_mode])
 
         Map.put(request, "guardrailConfig", config)
     end
