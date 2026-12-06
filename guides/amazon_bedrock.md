@@ -156,8 +156,8 @@ Passed via `:provider_options` keyword:
 ### `project`
 
 - **Type**: String
-- **Purpose**: bedrock-mantle project the request is attributed to
-- **Example**: `provider_options: [endpoint: :mantle, project: "proj_5d5ykleja6cwpirysbb7"]`
+- **Purpose**: [Project](https://docs.aws.amazon.com/bedrock/latest/userguide/projects.html) the request is attributed to. A project ID only works on the endpoint it was created for
+- **Example**: `provider_options: [project: "proj_5d5ykleja6cwpirysbb7"]`
 
 ### `mantle_base_path`
 

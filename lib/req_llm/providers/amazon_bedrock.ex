@@ -164,7 +164,7 @@ defmodule ReqLLM.Providers.AmazonBedrock do
     project: [
       type: :string,
       doc:
-        "bedrock-mantle project (`proj_…`) the request is attributed to. Ignored on bedrock-runtime"
+        "[Project](https://docs.aws.amazon.com/bedrock/latest/userguide/projects.html) the request is attributed to. A project ID only works on the endpoint it was created for"
     ],
     mantle_base_path: [
       type: {:in, ["/v1", "/openai/v1"]},
@@ -564,6 +564,9 @@ defmodule ReqLLM.Providers.AmazonBedrock do
               ]
           )
           |> Req.Request.put_header("content-type", "application/json")
+          |> Req.Request.put_headers(
+            project_header("x-amzn-bedrock-projectidentifier", processed_opts)
+          )
           |> Req.Request.put_private(:req_llm_model, model)
           |> Map.put(
             :body,
@@ -1258,7 +1261,9 @@ defmodule ReqLLM.Providers.AmazonBedrock do
     do: project_header("openai-project", opts)
 
   defp route_headers(:runtime, :converse, _opts), do: []
-  defp route_headers(:runtime, _model_family, opts), do: guardrail_headers(opts)
+
+  defp route_headers(:runtime, _model_family, opts),
+    do: guardrail_headers(opts) ++ project_header("x-amzn-bedrock-projectidentifier", opts)
 
   defp put_service_tier(body, _model_family, tier) when tier in [nil, "default"], do: body
 

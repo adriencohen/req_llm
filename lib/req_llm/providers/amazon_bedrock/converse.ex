@@ -180,6 +180,7 @@ defmodule ReqLLM.Providers.AmazonBedrock.Converse do
       end
 
     request
+    |> put_option("projectIdentifier", get_in(opts, [:provider_options, :project]))
     |> add_inference_config(opts)
     |> add_additional_fields(opts)
     |> add_output_config(opts)

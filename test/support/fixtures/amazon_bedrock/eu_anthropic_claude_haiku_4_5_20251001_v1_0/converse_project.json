@@ -1,0 +1,96 @@
+{
+  "captured_at": "2026-12-06T11:10:16.368364Z",
+  "model_spec": "amazon_bedrock:eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "provider": "amazon_bedrock",
+  "request": {
+    "body": {
+      "b64": "eyJpbmZlcmVuY2VDb25maWciOnsibWF4VG9rZW5zIjo2NH0sIm1lc3NhZ2VzIjpbeyJjb250ZW50IjpbeyJ0ZXh0IjoiU2F5IGhpIGluIHR3byB3b3Jkcy4ifV0sInJvbGUiOiJ1c2VyIn1dLCJwcm9qZWN0SWRlbnRpZmllciI6ImRlZmF1bHQifQ=="
+    },
+    "canonical_json": {
+      "inferenceConfig": {
+        "maxTokens": 64
+      },
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "Say hi in two words."
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "projectIdentifier": "default"
+    },
+    "headers": {
+      "authorization": "[REDACTED:authorization]",
+      "content-type": [
+        "application/json"
+      ],
+      "host": [
+        "bedrock-runtime.eu-west-1.amazonaws.com"
+      ],
+      "user-agent": [
+        "req/0.7.5"
+      ],
+      "x-amz-content-sha256": [
+        "0065e45e89fdedeb5d751d3ad39b4ab8cbb3a269316e81d3628610a487e932b0"
+      ],
+      "x-amz-date": [
+        "20261206T111014Z"
+      ],
+      "x-amz-security-token": [
+        "[REDACTED:x-amz-security-token]"
+      ]
+    },
+    "method": "post",
+    "url": "https://bedrock-runtime.eu-west-1.amazonaws.com/model/eu.anthropic.claude-haiku-4-5-20251001-v1:0/converse"
+  },
+  "response": {
+    "body": {
+      "metrics": {
+        "latencyMs": 462
+      },
+      "output": {
+        "message": {
+          "content": [
+            {
+              "text": "Hey there."
+            }
+          ],
+          "role": "assistant"
+        }
+      },
+      "stopReason": "end_turn",
+      "usage": {
+        "cacheReadInputTokenCount": 0,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokenCount": 0,
+        "cacheWriteInputTokens": 0,
+        "inputTokens": 13,
+        "outputTokens": 6,
+        "serverToolUsage": {},
+        "totalTokens": 19
+      }
+    },
+    "headers": {
+      "connection": [
+        "keep-alive"
+      ],
+      "content-length": [
+        "321"
+      ],
+      "content-type": [
+        "application/json"
+      ],
+      "date": [
+        "Sun, 06 Dec 2026 11:10:16 GMT"
+      ],
+      "x-amzn-requestid": [
+        "142a65d0-effb-4c7f-9fbd-2a945693b37f"
+      ]
+    },
+    "status": 200
+  },
+  "streaming": false
+}
