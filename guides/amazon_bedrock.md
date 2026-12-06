@@ -160,6 +160,12 @@ Passed via `:provider_options` keyword:
 - **Default**: `:native`
 - **Example**: `provider_options: [runtime_api: :compatible]`
 
+### `openai_watermark`
+
+- **Type**: Boolean
+- **Purpose**: Ask OpenAI models to [watermark](https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html) their text. Responses on bedrock-runtime only
+- **Example**: `provider_options: [runtime_api: :compatible, openai_watermark: true]`
+
 ### `project`
 
 - **Type**: String

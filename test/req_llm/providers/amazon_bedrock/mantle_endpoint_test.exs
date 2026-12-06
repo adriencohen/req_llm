@@ -593,6 +593,17 @@ defmodule ReqLLM.Providers.AmazonBedrock.MantleEndpointTest do
       end
     end
 
+    test "sends the OpenAI watermark header", %{context: context, opts: opts} do
+      opts = Keyword.update!(opts, :provider_options, &(&1 ++ [openai_watermark: true]))
+      {:ok, model} = ReqLLM.model(%{provider: :amazon_bedrock, id: "global.openai.gpt-6.1-sol"})
+
+      {:ok, request} = AmazonBedrock.prepare_request(:chat, model, context, opts)
+      assert Req.Request.get_header(request, "x-openai-watermark") == ["true"]
+
+      {:ok, stream} = AmazonBedrock.attach_stream(model, context, opts, ReqLLM.Finch)
+      assert Map.new(stream.headers)["x-openai-watermark"] == "true"
+    end
+
     test "sends guardrail headers on each route", %{context: context, opts: opts} do
       opts =
         Keyword.update!(

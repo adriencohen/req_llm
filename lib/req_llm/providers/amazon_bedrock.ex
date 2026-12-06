@@ -167,6 +167,11 @@ defmodule ReqLLM.Providers.AmazonBedrock do
       doc:
         "API used on bedrock-runtime: `:native` (InvokeModel/Converse) or `:compatible` (the bedrock-mantle routes: Responses, Chat Completions, Messages for Claude). Ignored on bedrock-mantle"
     ],
+    openai_watermark: [
+      type: :boolean,
+      doc:
+        "Ask OpenAI models to [watermark](https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html) their text. Responses on bedrock-runtime only"
+    ],
     project: [
       type: :string,
       doc:
@@ -1281,7 +1286,8 @@ defmodule ReqLLM.Providers.AmazonBedrock do
       ReqLLM.Providers.AmazonBedrock.Anthropic.mantle_headers(opts)
   end
 
-  defp compatible_headers(_openai, opts), do: project_header("openai-project", opts)
+  defp compatible_headers(_openai, opts),
+    do: project_header("openai-project", opts) ++ watermark_header(opts)
 
   defp native_headers(:converse, _opts), do: []
   defp native_headers(_model_family, opts), do: guardrail_headers(opts)
@@ -1312,6 +1318,10 @@ defmodule ReqLLM.Providers.AmazonBedrock do
 
   defp trace_header(nil), do: []
   defp trace_header(trace), do: [{"x-amzn-bedrock-trace", String.upcase(trace)}]
+
+  defp watermark_header(opts) do
+    if provider_option(opts, :openai_watermark), do: [{"x-openai-watermark", "true"}], else: []
+  end
 
   defp project_header(name, opts) do
     case provider_option(opts, :project) do
